@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy | SnapBatch Chrome Extension</title>
+  <meta name="description" content="Privacy policy for SnapBatch — the batch image downloader Chrome extension. No tracking, no ads, no data collection." />
+  <style>
+    :root {
+      --bg: #f4f8ff;
+      --card: #ffffff;
+      --ink: #142238;
+      --muted: #4f627d;
+      --line: #d6e0ec;
+      --brand: #0a6bdc;
+      --radius: 18px;
+      --shadow: 0 18px 40px rgba(10, 31, 66, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(860px 300px at -120px -60px, #c8ecff 0%, transparent 65%),
+        radial-gradient(620px 300px at 110% 0%, #ffe2b8 0%, transparent 64%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Poppins", "Space Grotesk", "Trebuchet MS", sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { width: min(940px, 92vw); margin: 40px auto 56px; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand);
+      background: #e8f2ff;
+      border: 1px solid #bfd9ff;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .btn {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: #fff;
+      font-family: inherit;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 4vw, 48px);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .meta { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    h2 { margin: 20px 0 8px; font-size: 22px; letter-spacing: -0.01em; }
+    p, li { color: var(--muted); margin: 0; font-size: 15px; }
+    ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 8px; }
+    a { color: var(--brand); }
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      background: #edf4ff;
+      border: 1px solid #d8e8ff;
+      padding: 1px 4px;
+      border-radius: 6px;
+      color: #143867;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <span class="badge">Privacy Policy</span>
+      <a class="btn" href="./index.html">Back to Home</a>
+    </div>
+
+    <section class="card">
+      <h1>SnapBatch Privacy Policy</h1>
+      <p class="meta"><strong>Effective date:</strong> March 23, 2026</p>
+
+      <p>This privacy policy describes how SnapBatch handles data when you use the extension.</p>
+
+      <h2>1. What the extension does</h2>
+      <p>SnapBatch scans the active browser tab for image URLs — from <code>&lt;img&gt;</code> tags, CSS <code>background-image</code> properties, <code>srcset</code> attributes, <code>&lt;picture&gt;</code> sources, and preload link elements — and displays them in a thumbnail grid inside Chrome's side panel so you can select and download them in bulk.</p>
+
+      <h2>2. Data handling model</h2>
+      <ul>
+        <li>Image URLs are collected by a content script running in the active tab and passed directly to the side panel via Chrome's runtime messaging API.</li>
+        <li>No image data or URLs are stored persistently — everything is held in memory for the current session only.</li>
+        <li>Downloads are initiated directly through Chrome's built-in <code>chrome.downloads</code> API.</li>
+      </ul>
+
+      <h2>3. Data we do not collect or sell</h2>
+      <ul>
+        <li>We do not collect, store, or transmit any personal information.</li>
+        <li>We do not sell personal information.</li>
+        <li>We do not require account sign-in.</li>
+        <li>We do not send any data to external servers or third-party services.</li>
+        <li>We do not use analytics, advertising SDKs, or tracking of any kind.</li>
+      </ul>
+
+      <h2>4. Permissions and why they are needed</h2>
+      <ul>
+        <li><code>activeTab</code>: Access the active tab's ID and URL to send messages to the content script and generate the download filename prefix.</li>
+        <li><code>downloads</code>: Trigger file downloads via Chrome's built-in download manager.</li>
+        <li><code>sidePanel</code>: Open and manage the SnapBatch side panel interface.</li>
+      </ul>
+
+      <h2>5. User controls</h2>
+      <ul>
+        <li>Select individual images or use Select All to choose every image found.</li>
+        <li>Filter images by size before downloading.</li>
+        <li>Re-scan the page at any time by clicking Capture All Images again, which clears the previous result.</li>
+      </ul>
+
+      <h2>6. Data retention and control</h2>
+      <p>No data is written to disk by the extension. Closing the side panel or navigating away clears all captured image URLs from memory. Uninstalling the extension removes all extension-managed data.</p>
+
+      <h2>7. Policy alignment</h2>
+      <p>This policy is intended to align with Chrome Web Store transparency and disclosure expectations.</p>
+
+      <h2>8. Contact</h2>
+      <p>
+        Developer: Russel Sese<br />
+        Email: <a href="mailto:russel.sese@batchee.com">russel.sese@batchee.com</a><br />
+        LinkedIn: <a href="https://www.linkedin.com/in/russelsese/" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/russelsese/</a>
+      </p>
+
+      <h2>9. Updates to this policy</h2>
+      <p>This page may be updated when extension behavior or compliance requirements change. The effective date above will be updated accordingly.</p>
+    </section>
+  </main>
+</body>
+</html>

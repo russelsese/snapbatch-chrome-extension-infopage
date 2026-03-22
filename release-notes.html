@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Release Notes | SnapBatch Chrome Extension</title>
+  <meta name="description" content="Release notes for SnapBatch — batch image downloader Chrome extension." />
+  <style>
+    :root {
+      --bg: #f4f8ff;
+      --card: #ffffff;
+      --ink: #142238;
+      --muted: #4f627d;
+      --line: #d6e0ec;
+      --brand: #0a6bdc;
+      --radius: 18px;
+      --shadow: 0 18px 40px rgba(10, 31, 66, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(860px 300px at -120px -60px, #c8ecff 0%, transparent 65%),
+        radial-gradient(620px 300px at 110% 0%, #ffe2b8 0%, transparent 64%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Poppins", "Space Grotesk", "Trebuchet MS", sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { width: min(940px, 92vw); margin: 40px auto 56px; }
+    .top {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: #fff;
+      font-family: inherit;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand);
+      background: #e8f2ff;
+      border: 1px solid #bfd9ff;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 4vw, 48px);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    h2 { margin: 22px 0 8px; font-size: 22px; letter-spacing: -0.01em; }
+    p, li { color: var(--muted); margin: 0; font-size: 15px; }
+    ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 8px; }
+    a { color: var(--brand); }
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      background: #edf4ff;
+      border: 1px solid #d8e8ff;
+      padding: 1px 4px;
+      border-radius: 6px;
+      color: #143867;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <a class="btn" href="./index.html">Back to Home</a>
+    </div>
+    <section class="card">
+      <span class="badge">Release Notes</span>
+      <h1>Version 1.0.0</h1>
+
+      <h2>Added</h2>
+      <ul>
+        <li>Side panel UI launched from the Chrome toolbar action icon.</li>
+        <li>Full-page image capture via <code>Capture All Images</code> button.</li>
+        <li>Image detection across <code>&lt;img&gt;</code> tags (including <code>srcset</code>), CSS <code>background-image</code>, <code>&lt;picture&gt;</code> / <code>&lt;source&gt;</code> srcsets, and <code>&lt;link rel="preload" as="image"&gt;</code> elements.</li>
+        <li>Lazy-loaded thumbnail grid with hover overlay showing filename and dimensions.</li>
+        <li>Individual card selection and <code>Select All</code> checkbox with indeterminate state.</li>
+        <li>Size filter — All / Small (&lt;100 px) / Medium (100–500 px) / Large (&gt;500 px).</li>
+        <li>Batch download via Chrome's <code>downloads</code> API with real-time progress counter.</li>
+        <li>Auto-formatted download filenames: <code>site-snapbatch-&lt;id&gt;-&lt;index&gt;.png</code>.</li>
+        <li>Status bar with found-image count and download completion feedback.</li>
+        <li>Empty state and loading spinner for clear user feedback.</li>
+        <li>SnapBatch icon set generated at 16 × 16, 32 × 32, 48 × 48, and 128 × 128 px.</li>
+      </ul>
+
+      <h2>Changed</h2>
+      <ul>
+        <li>Light gradient theme (sky-blue to warm cream) matching the SnapBatch brand palette.</li>
+        <li>Glassmorphism card surfaces with <code>backdrop-filter: blur</code> throughout the side panel.</li>
+      </ul>
+
+      <h2>Fixed</h2>
+      <ul>
+        <li>Grid item overlap resolved by enforcing <code>grid-auto-rows: 100px</code> and explicit card height.</li>
+        <li>Duplicate image URLs de-duplicated via a <code>Set</code> before rendering.</li>
+      </ul>
+
+      <h2>Notes</h2>
+      <ul>
+        <li>Requires Chrome 114 or later (Side Panel API).</li>
+        <li>No host permissions or <code>scripting</code> permission requested — minimal footprint.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
